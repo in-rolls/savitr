@@ -5,7 +5,7 @@ build-backend = "uv_build"
 [project]
 name = "savitr"
 version = "0.3.0"
-description = "Fast Surya OCR on Apple Silicon for Indian electoral rolls (MLX runtime + a distilled terse roll model)"
+description = "Fast Surya OCR on Apple Silicon, and a pipeline from scanned Indian electoral roll PDFs to voter CSVs"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "MIT"
@@ -41,6 +41,7 @@ Repository = "https://github.com/in-rolls/savitr"
 Issues = "https://github.com/in-rolls/savitr/issues"
 Documentation = "https://in-rolls.github.io/savitr/"
 Model = "https://huggingface.co/gojiberries/savitr"
+Changelog = "https://github.com/in-rolls/savitr/blob/main/CHANGELOG.md"
 
 [tool.uv.build-backend]
 module-name = "savitr"
