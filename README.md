@@ -1,4 +1,6 @@
+<!-- py-canon:title:start -->
 # savitr — fast Surya OCR on Apple Silicon, for Indian electoral rolls
+<!-- py-canon:title:end -->
 
 [![PyPI](https://img.shields.io/pypi/v/savitr.svg)](https://pypi.org/project/savitr/)
 [![CI](https://github.com/in-rolls/savitr/actions/workflows/ci.yml/badge.svg)](https://github.com/in-rolls/savitr/actions/workflows/ci.yml)
