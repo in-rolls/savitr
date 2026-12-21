@@ -2,7 +2,7 @@
 #   uv venv --python 3.12 .venv-mlx && uv pip install --python .venv-mlx -r requirements-mlx.txt
 # Kept separate from requirements.txt: mlx-vlm pins huggingface-hub>=1, surya-ocr needs <1.
 mlx-vlm>=0.6
-pdf2image>=1.17     # needs poppler (pdftoppm) on PATH
+pdf2image>=1.17.1     # needs poppler (pdftoppm) on PATH
 pillow>=10
 
 # Convert the model once:
