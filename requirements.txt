@@ -1,7 +1,7 @@
 # Surya acceleration harness — Apple Silicon (MPS / llama.cpp backend).
 surya-ocr>=0.24.1      # the VLM OCR engine being accelerated
 pdf2image>=1.17.1      # render PDF pages; needs poppler (pdftoppm) on PATH
-pillow>=10
+pillow>=13.0.0
 numpy>=2.5.5
 
 # External (not pip): llama.cpp suite on PATH (llama-server, llama-quantize,
