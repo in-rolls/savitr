@@ -3,7 +3,7 @@
 # Kept separate from requirements.txt: mlx-vlm pins huggingface-hub>=1, surya-ocr needs <1.
 mlx-vlm>=0.6
 pdf2image>=1.17.1     # needs poppler (pdftoppm) on PATH
-pillow>=10
+pillow>=13.0.0
 
 # Convert the model once:
 #   .venv-mlx/bin/python -m mlx_vlm convert --hf-path datalab-to/surya-ocr-2 \
