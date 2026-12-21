@@ -1,7 +1,7 @@
 # MLX backend env (.venv-mlx) — Apple Silicon only. Create with:
 #   uv venv --python 3.12 .venv-mlx && uv pip install --python .venv-mlx -r requirements-mlx.txt
 # Kept separate from requirements.txt: mlx-vlm pins huggingface-hub>=1, surya-ocr needs <1.
-mlx-vlm>=0.6
+mlx-vlm>=0.8.4
 pdf2image>=1.17.1     # needs poppler (pdftoppm) on PATH
 pillow>=13.0.0
 
