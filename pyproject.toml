@@ -30,7 +30,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-train = ["transformers>=5.12", "peft>=0.11", "accelerate>=0.30", "torch>=2.5.0"]
+train = ["transformers>=5.12", "peft>=0.11", "accelerate>=0.30", "torch>=2.15.0"]
 
 [project.scripts]
 savitr = "savitr.cli:main"
