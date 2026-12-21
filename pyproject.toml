@@ -106,7 +106,7 @@ docs = [
 ]
 test = ["pytest>=8", "pytest-cov>=6"]
 dev = [
-    "ruff>=0.16",
+    "ruff>=0.17.7",
     "pyright>=1.1.390",
     "pre-commit>=4",
     "pydoclint>=0.5",
