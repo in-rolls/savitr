@@ -98,7 +98,7 @@ allow-init-docstring = true
 exclude = '\.venv|tests|docs'
 [dependency-groups]
 docs = [
-    "sphinx>=8",
+    "sphinx>=9.2.0",
     "py-canon @ git+https://github.com/gojiplus/py-canon@v1",
     "furo",
     "myst-parser",
