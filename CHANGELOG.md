@@ -12,6 +12,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Load the tokenizer shipped with the model. transformers 5.18 and later replaced
   it with Qwen's, which dropped serial numbers and voters from the output.
+- Add torchvision to the training extra; the training scripts could not load the
+  model's processor without it.
 
 ### Changed
 
