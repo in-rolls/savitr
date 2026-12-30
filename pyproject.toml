@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "savitr"
-version = "0.3.0"
+version = "0.3.1"
 description = "Fast Surya OCR on Apple Silicon, and a pipeline from scanned Indian electoral roll PDFs to voter CSVs"
 readme = "README.md"
 requires-python = ">=3.13"

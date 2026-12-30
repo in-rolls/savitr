@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-30
+
 ### Fixed
 
 - Load the tokenizer shipped with the model. transformers 5.18 and later replaced
@@ -14,6 +16,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Require transformers 5.25.0 or later, which fixes known vulnerabilities.
+- Require Python 3.13 or later.
+- Raise the minimum versions of mlx-vlm, huggingface_hub, pillow, pdf2image, and the
+  training extra.
 
 ## [0.3.0] - 2026-08-17
 
