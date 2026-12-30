@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "savitr"
-version = "0.3.0"
+version = "0.3.1"
 description = "Fast Surya OCR on Apple Silicon, and a pipeline from scanned Indian electoral roll PDFs to voter CSVs"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -31,7 +31,13 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-train = ["transformers>=5.25.0", "peft>=0.22.0", "accelerate>=1.16.0", "torch>=2.15.0"]
+train = [
+    "transformers>=5.25.0",
+    "peft>=0.22.0",
+    "accelerate>=1.16.0",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+]
 
 [project.scripts]
 savitr = "savitr.cli:main"
