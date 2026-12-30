@@ -8,6 +8,7 @@ It is reusable for any Surya OCR task, not just rolls.
 
 import os
 from pathlib import Path
+from typing import Any
 
 PROMPT = "OCR this image to HTML."
 
@@ -59,6 +60,9 @@ class MLXSuryaOCR:
     ``savitr.rolls.resolve_terse_model()`` for the electoral-roll model.
     """
 
+    # mlx-vlm adds attributes (detokenizer, stopping_criteria) its types omit.
+    processor: Any
+
     def __init__(
         self, mlx_path: str | None = None, max_tokens: int = 8192, prompt: str = PROMPT
     ) -> None:
@@ -69,23 +73,31 @@ class MLXSuryaOCR:
             apply_chat_template,
         )
         from mlx_vlm.utils import load_config  # type: ignore[import-not-found]
+        from transformers import (  # type: ignore[import-not-found]
+            PreTrainedTokenizerFast,
+        )
 
         mlx_path = base_model_path(mlx_path)
         self._generate = generate
         self.model, self.processor = load(mlx_path)
+        # Surya ships its own character-level tokenizer. transformers >=5.18
+        # replaces it with Qwen's, which encodes spaces and newlines as different
+        # tokens and garbles the output, so load the shipped one explicitly.
+        tokenizer = PreTrainedTokenizerFast.from_pretrained(mlx_path)
+        tokenizer.stopping_criteria = self.processor.tokenizer.stopping_criteria
+        self.processor.tokenizer = tokenizer
+        self.processor.detokenizer = type(self.processor.detokenizer)(tokenizer)
         config = load_config(mlx_path)
         self.prompt = apply_chat_template(self.processor, config, prompt, num_images=1)
         self.max_tokens = max_tokens
 
     def ocr_image(self, png_path: str) -> tuple[str, int]:
         """OCR one page image; return ``(text, generation_token_count)``."""
-        # mlx_vlm annotates `generate` more narrowly than it accepts: `processor`
-        # is declared ProcessorLike | PreTrainedTokenizer while load() hands
-        # back a ProcessorMixin, and `prompt` is declared str while the chat
-        # form is a list of message dicts. Both work at runtime.
+        # mlx_vlm declares `prompt` as str, while the chat form is a list of
+        # message dicts. Both work at runtime.
         res = self._generate(
             self.model,
-            self.processor,  # pyright: ignore[reportArgumentType]
+            self.processor,
             self.prompt,  # pyright: ignore[reportArgumentType]
             image=png_path,
             max_tokens=self.max_tokens,

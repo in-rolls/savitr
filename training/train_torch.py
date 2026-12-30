@@ -53,7 +53,7 @@ def main():
     args = ap.parse_args()
 
     from peft import LoraConfig, get_peft_model
-    from transformers import AutoModelForImageTextToText, AutoProcessor
+    from transformers import AutoModelForImageTextToText, AutoProcessor, PreTrainedTokenizerFast
 
     dev = "mps" if torch.backends.mps.is_available() else "cpu"
     print(f"device: {dev} | loading {args.model} ...")
@@ -63,6 +63,8 @@ def main():
     # max_pixels is a Qwen-VL processor knob; harmless to skip for others.
     proc_kw = {"max_pixels": args.max_pixels} if "qwen" in args.model.lower() else {}
     processor = AutoProcessor.from_pretrained(args.model, **proc_kw)
+    # AutoProcessor swaps Surya's tokenizer for Qwen's on transformers >=5.18.
+    processor.tokenizer = PreTrainedTokenizerFast.from_pretrained(args.model)
 
     # LoRA on the language-model attention/MLP; vision tower stays frozen.
     model = get_peft_model(

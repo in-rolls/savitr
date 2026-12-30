@@ -9,7 +9,7 @@ import os
 import torch
 from peft import PeftModel
 from PIL import Image
-from transformers import AutoModelForImageTextToText, AutoProcessor
+from transformers import AutoModelForImageTextToText, AutoProcessor, PreTrainedTokenizerFast
 
 ADAPTER = "/tmp/kfin/surya-terse-lora"
 PAGES = "/Users/soodoku/Documents/GitHub/savitr/pages"
@@ -26,6 +26,8 @@ model = AutoModelForImageTextToText.from_pretrained("datalab-to/surya-ocr-2", dt
 model = PeftModel.from_pretrained(model, ADAPTER)
 model = model.to(dev).eval()
 proc = AutoProcessor.from_pretrained(ADAPTER)
+# AutoProcessor swaps Surya's tokenizer for Qwen's on transformers >=5.18.
+proc.tokenizer = PreTrainedTokenizerFast.from_pretrained(ADAPTER)
 
 for ex in test[:2]:
     base = os.path.basename(ex["image"])
