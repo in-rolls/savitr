@@ -34,7 +34,7 @@ dependencies = [
 train = [
     "transformers>=5.25.0",
     "peft>=0.22.0",
-    "accelerate>=0.30",
+    "accelerate>=1.16.0",
     "torch>=2.15.0",
     "torchvision>=0.29.2",
 ]
