@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Load the tokenizer shipped with the model. transformers 5.18 and later replaced
+  it with Qwen's, which dropped serial numbers and voters from the output.
+
+### Changed
+
+- Require transformers 5.25.0 or later, which fixes known vulnerabilities.
+
 ## [0.3.0] - 2026-08-17
 
 ### Added

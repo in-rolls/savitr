@@ -24,13 +24,14 @@ classifiers = [
 ]
 dependencies = [
     "mlx-vlm>=0.8.4; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "transformers>=5.25.0; sys_platform == 'darwin' and platform_machine == 'arm64'",
     "pdf2image>=1.17.1",
     "pillow>=13.0.0",
-    "huggingface_hub>=1.27.0",
+    "huggingface_hub>=2.4.0",
 ]
 
 [project.optional-dependencies]
-train = ["transformers>=5.12", "peft>=0.11", "accelerate>=0.30", "torch>=2.15.0"]
+train = ["transformers>=5.25.0", "peft>=0.11", "accelerate>=0.30", "torch>=2.15.0"]
 
 [project.scripts]
 savitr = "savitr.cli:main"

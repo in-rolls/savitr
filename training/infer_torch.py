@@ -23,7 +23,7 @@ from savitr.rolls.parse import TERSE_PROMPT, parse_terse
 class DistilledOCR:
     def __init__(self, adapter, base=None, max_new_tokens=1024):
         from peft import PeftConfig, PeftModel
-        from transformers import AutoModelForImageTextToText, AutoProcessor
+        from transformers import AutoModelForImageTextToText, AutoProcessor, PreTrainedTokenizerFast
 
         self.dev = "mps" if torch.backends.mps.is_available() else "cpu"
         base = base or PeftConfig.from_pretrained(adapter).base_model_name_or_path
@@ -31,6 +31,8 @@ class DistilledOCR:
         model = PeftModel.from_pretrained(model, adapter).merge_and_unload()
         self.model = model.to(self.dev).eval()
         self.processor = AutoProcessor.from_pretrained(adapter)
+        # AutoProcessor swaps Surya's tokenizer for Qwen's on transformers >=5.18.
+        self.processor.tokenizer = PreTrainedTokenizerFast.from_pretrained(adapter)
         self.max_new_tokens = max_new_tokens
 
     @torch.no_grad()
