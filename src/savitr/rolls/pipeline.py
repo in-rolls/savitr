@@ -54,11 +54,11 @@ def _synthetic_page(text: str) -> dict:
 
 
 def parse_pdf_mlx(
-    eng: "MLXSuryaOCR",
+    eng: MLXSuryaOCR,
     pdf_path: str,
     dpi: int,
     terse: bool = True,
-    cover_eng: "MLXSuryaOCR | None" = None,
+    cover_eng: MLXSuryaOCR | None = None,
 ) -> tuple[list[dict], dict]:
     """OCR + parse one PDF with MLX; return (rows, recon) in the canonical schema.
 
